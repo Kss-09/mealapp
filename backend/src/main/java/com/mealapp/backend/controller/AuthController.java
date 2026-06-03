@@ -1,5 +1,7 @@
 package com.mealapp.backend.controller;
 
+import com.mealapp.backend.dto.AuthResponse;
+import com.mealapp.backend.dto.LoginRequest;
 import com.mealapp.backend.entity.User;
 import com.mealapp.backend.security.UserService;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +19,13 @@ public class AuthController {
 
     @PostMapping("/register")
     public User registerUser(@RequestBody User user){
+
         return userService.registerUser(user);
+    }
+
+    @PostMapping("/login")
+    public AuthResponse login(@RequestBody LoginRequest request){
+        String token = userService.login(request);
+        return new AuthResponse(token);
     }
 }
