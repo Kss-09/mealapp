@@ -1,14 +1,10 @@
 package com.mealapp.backend.controller;
 
-import com.mealapp.backend.dto.AuthResponse;
-import com.mealapp.backend.dto.LoginRequest;
-import com.mealapp.backend.entity.User;
-import com.mealapp.backend.security.UserService;
+import com.mealapp.backend.dto.*;
+import com.mealapp.backend.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -18,9 +14,11 @@ public class AuthController {
     private final UserService userService;
 
     @PostMapping("/register")
-    public User registerUser(@RequestBody User user){
-
-        return userService.registerUser(user);
+    public UserResponse registerUser(
+            @Valid
+            @RequestBody RegisterRequest request
+    ) {
+        return userService.registerUser(request);
     }
 
     @PostMapping("/login")
