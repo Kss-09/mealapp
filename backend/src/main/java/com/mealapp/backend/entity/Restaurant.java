@@ -26,7 +26,7 @@ public class Restaurant {
 
     private String cuisineType;
 
-    private Double ranting;
+    private Double rating;
 
     private Boolean approved;
 
