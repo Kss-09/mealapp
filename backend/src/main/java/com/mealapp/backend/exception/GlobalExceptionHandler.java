@@ -1,85 +1,81 @@
 package com.mealapp.backend.exception;
 
+import com.mealapp.backend.response.ApiResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestControllerAdvice
-
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(UserAlreadyExistsException.class)
-
-    public ResponseEntity<?> handleUserExists(
-
+    public ResponseEntity<ApiResponse<Void>> handleUserAlreadyExists(
             UserAlreadyExistsException ex
     ) {
 
-        Map<String, String> error = new HashMap<>();
-
-        error.put("error", ex.getMessage());
-
-        return new ResponseEntity<>(
-                error,
-                HttpStatus.BAD_REQUEST
-        );
-    }
-
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-
-    public ResponseEntity<?> handleValidationErrors(
-
-            MethodArgumentNotValidException ex
-    ) {
-
-        Map<String, String> errors = new HashMap<>();
-
-        ex.getBindingResult()
-
-                .getFieldErrors()
-
-                .forEach(error ->
-
-                        errors.put(
-                                error.getField(),
-                                error.getDefaultMessage()
-                        )
-                );
-
-        return new ResponseEntity<>(
-                errors,
-                HttpStatus.BAD_REQUEST
-        );
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiResponse.<Void>builder()
+                        .success(false)
+                        .message(ex.getMessage())
+                        .build());
     }
 
     @ExceptionHandler(RestaurantAlreadyExistsException.class)
-    public ResponseEntity<?> handleRestaurantExists(
+    public ResponseEntity<ApiResponse<Void>> handleRestaurantAlreadyExists(
             RestaurantAlreadyExistsException ex
     ) {
-        Map<String, String> error = new HashMap<>();
-        error.put("error", ex.getMessage());
 
-        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiResponse.<Void>builder()
+                        .success(false)
+                        .message(ex.getMessage())
+                        .build());
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ApiResponse<Map<String, String>>> handleValidationException(
+            MethodArgumentNotValidException ex
+    ) {
+
+        Map<String, String> errors = new LinkedHashMap<>();
+
+        ex.getBindingResult().getFieldErrors().forEach(error ->
+                errors.put(error.getField(), error.getDefaultMessage()));
+
+        return ResponseEntity.badRequest()
+                .body(ApiResponse.<Map<String, String>>builder()
+                        .success(false)
+                        .message("Validation failed")
+                        .data(errors)
+                        .build());
     }
 
     @ExceptionHandler(RuntimeException.class)
-
-    public ResponseEntity<?> handleRuntimeException(
-
+    public ResponseEntity<ApiResponse<Void>> handleRuntimeException(
             RuntimeException ex
     ) {
 
-        Map<String, String> error = new HashMap<>();
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.<Void>builder()
+                        .success(false)
+                        .message(ex.getMessage())
+                        .build());
+    }
 
-        error.put("error", ex.getMessage());
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiResponse<Void>> handleException(
+            Exception ex
+    ) {
 
-        return new ResponseEntity<>(
-                error,
-                HttpStatus.BAD_REQUEST
-        );
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(ApiResponse.<Void>builder()
+                        .success(false)
+                        .message("Something went wrong.")
+                        .build());
     }
 }

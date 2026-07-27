@@ -1,7 +1,7 @@
 package com.mealapp.backend.controller;
 
 import com.mealapp.backend.dto.*;
-import com.mealapp.backend.service.UserService;
+import com.mealapp.backend.service.impl.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;

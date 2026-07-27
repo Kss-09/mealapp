@@ -1,4 +1,4 @@
-package com.mealapp.backend.service;
+package com.mealapp.backend.service.impl;
 
 import com.mealapp.backend.dto.OrderRequest;
 import com.mealapp.backend.dto.OrderResponse;
@@ -11,6 +11,7 @@ import com.mealapp.backend.repository.MealRepository;
 import com.mealapp.backend.repository.OrderRepository;
 import com.mealapp.backend.repository.RestaurantRepository;
 import com.mealapp.backend.repository.UserRepository;
+import com.mealapp.backend.service.interfaces.OrderService;
 import com.mealapp.backend.util.AuthUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,7 +22,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 
-public class OrderService {
+public class OrderServiceImpl implements OrderService {
 
     private final OrderRepository orderRepository;
 

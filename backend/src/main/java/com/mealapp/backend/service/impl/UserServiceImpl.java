@@ -1,9 +1,10 @@
-package com.mealapp.backend.service;
+package com.mealapp.backend.service.impl;
 
 import com.mealapp.backend.dto.*;
 import com.mealapp.backend.entity.User;
 import com.mealapp.backend.exception.UserAlreadyExistsException;
 import com.mealapp.backend.repository.UserRepository;
+import com.mealapp.backend.service.interfaces.UserService;
 import com.mealapp.backend.util.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -16,7 +17,7 @@ import java.time.LocalDateTime;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class UserServiceImpl implements UserService {
 
     private final AuthUtil authUtil;
 

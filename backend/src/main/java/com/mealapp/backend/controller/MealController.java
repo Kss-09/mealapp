@@ -2,7 +2,7 @@ package com.mealapp.backend.controller;
 
 import com.mealapp.backend.dto.MealRequest;
 import com.mealapp.backend.dto.MealResponse;
-import com.mealapp.backend.service.MealService;
+import com.mealapp.backend.service.interfaces.MealService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;

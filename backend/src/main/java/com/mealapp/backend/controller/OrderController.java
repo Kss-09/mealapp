@@ -3,7 +3,7 @@ package com.mealapp.backend.controller;
 import com.mealapp.backend.dto.OrderRequest;
 import com.mealapp.backend.dto.OrderResponse;
 import com.mealapp.backend.enums.OrderStatus;
-import com.mealapp.backend.service.OrderService;
+import com.mealapp.backend.service.impl.OrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;

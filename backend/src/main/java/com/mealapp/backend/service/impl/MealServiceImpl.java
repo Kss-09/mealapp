@@ -1,14 +1,18 @@
-package com.mealapp.backend.service;
+package com.mealapp.backend.service.impl;
 
 import com.mealapp.backend.dto.*;
 import com.mealapp.backend.entity.Meal;
 import com.mealapp.backend.entity.Restaurant;
 import com.mealapp.backend.entity.User;
+import com.mealapp.backend.mapper.MealMapper;
 import com.mealapp.backend.repository.MealRepository;
 import com.mealapp.backend.repository.RestaurantRepository;
 import com.mealapp.backend.repository.UserRepository;
+import com.mealapp.backend.service.interfaces.MealService;
 import com.mealapp.backend.util.AuthUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -17,7 +21,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 
-public class MealService {
+public class MealServiceImpl implements MealService {
 
     private final MealRepository mealRepository;
 
@@ -27,6 +31,13 @@ public class MealService {
 
     private final AuthUtil authUtil;
 
+    private final MealMapper mealMapper;
+
+    @Override
+    @CacheEvict(
+            value = "meals",
+            allEntries = true
+    )
     public MealResponse addMeal(
 
             MealRequest request
@@ -72,9 +83,10 @@ public class MealService {
 
         Meal savedMeal = mealRepository.save(meal);
 
-        return mapToResponse(savedMeal);
+        return mealMapper.toResponse(savedMeal);
     }
 
+    @Override
     public List<MealResponse> getMyMeals() {
 
         String email = authUtil.getCurrentUserEmail();
@@ -99,11 +111,13 @@ public class MealService {
 
         return meals.stream()
 
-                .map(this::mapToResponse)
+                .map(mealMapper::toResponse)
 
                 .toList();
     }
 
+    @Cacheable("meals")
+    @Override
     public List<MealResponse> getMealsByRestaurant(
 
             String restaurantId
@@ -115,31 +129,8 @@ public class MealService {
 
         return meals.stream()
 
-                .map(this::mapToResponse)
+                .map(mealMapper::toResponse)
 
                 .toList();
-    }
-
-    private MealResponse mapToResponse(Meal meal) {
-
-        return MealResponse.builder()
-
-                .id(meal.getId())
-
-                .name(meal.getName())
-
-                .description(meal.getDescription())
-
-                .price(meal.getPrice())
-
-                .calories(meal.getCalories())
-
-                .category(meal.getCategory())
-
-                .imageUrl(meal.getImageUrl())
-
-                .available(meal.getAvailable())
-
-                .build();
     }
 }

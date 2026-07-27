@@ -1,0 +1,18 @@
+# Backend
+target/
+.idea/
+*.class
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment Variables
+.env
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+#backend
+backend/src/main/resources/application.properties
